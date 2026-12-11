@@ -75,10 +75,10 @@ com.xiaomi.mipicks	ask	Xiaomi GetApps (магазин с рекламой)
 com.mi.globalminusscreen	ask	Xiaomi: лента App Vault слева на рабочем столе
 com.miui.personalassistant	ask	Xiaomi: лента App Vault
 com.miui.cleaner	ask	Xiaomi: Очистка (часть «Безопасности»)
-com.miui.guardprovider	ask	Xiaomi: антивирус «Безопасности»
+com.miui.guardprovider	protect	Xiaomi: антивирус «Безопасности» (без него HyperOS может не загрузиться)
 com.miui.cloudservice	ask	Mi Cloud
-com.miui.cloudbackup	ask	Mi Cloud: резервные копии
-com.miui.micloudsync	ask	Mi Cloud: синхронизация
+com.miui.cloudbackup	protect	Mi Cloud: резервные копии
+com.miui.micloudsync	protect	Mi Cloud: синхронизация
 com.android.thememanager	ask	Xiaomi Темы (обои и значки могут сброситься)
 com.miui.player	ask	Xiaomi Музыка
 com.miui.videoplayer	ask	Xiaomi Видео
@@ -138,3 +138,16 @@ com.realme.securitycheck	ask	Realme: «проверка безопасности
 com.dti.samsung	ok	оператор/партнёры: доустанавливает приложения (DT Ignite)
 com.aura.oobe.samsung	ok	AppCloud: доустанавливает рекламные приложения
 com.ironsource.appcloud.oobe	ok	AppCloud (ironSource): доустанавливает рекламные приложения
+com.xiaomi.trustservice	protect	Xiaomi: доверенная среда (ключи, платежи, разблокировка)
+com.xiaomi.xmsfkeeper	protect	Xiaomi: служба, которая держит системные службы запущенными
+com.miui.backup	protect	Xiaomi: резервная копия
+com.google.mainline.adservices	protect	Google: модуль системы (обновляется через Google Play)
+com.google.mainline.telemetry	protect	Google: модуль системы (обновляется через Google Play)
+com.google.android.ondevicepersonalization.services	protect	Google: модуль системы Android 14+
+com.google.android.federatedcompute	protect	Google: модуль системы Android 14+
+com.android.microdroid.empty_payload	protect	Android: защищённая виртуальная машина (модуль системы)
+com.fpsensor.fpSensorExtensionSvc2	protect	сканер отпечатков
+com.tencent.soter.soterserver	protect	биометрия для платежей (SOTER)
+org.ifaa.aidl.manager	protect	биометрия для платежей (IFAA)
+org.mipay.android.manager	protect	Mi Pay: системная часть платежей
+com.xiaomi.simactivate.service	protect	Xiaomi: активация SIM-карты
