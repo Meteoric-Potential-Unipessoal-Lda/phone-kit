@@ -49,7 +49,7 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $script:BoundArgs = @{}; foreach ($k in $PSBoundParameters.Keys) { $script:BoundArgs[$k] = $PSBoundParameters[$k] }
 $script:UpdateInfo = $null
-$KitVersion = '1.5.1'
+$KitVersion = '1.5.2'
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}
 $Root = $PSScriptRoot
 if (-not $Root) { $Root = (Get-Location).Path }
@@ -1169,7 +1169,9 @@ $ProtectedPatterns = @(
   'vpn|proxy|webview|webkit',
   # аутентификация, корпоративное управление, защищённый ввод, местоположение (найдено аудитом базы UAD)
   'fido|cmfa|teegris|(^|[._])tui([._]|$)|asksmanager|(^|[._])mdm|enterprise|androidforwork|dmagent|authenticator|(^|[._])odad$|securityhub|greenguard|sskds',
-  'nlp$|(^|[._])supl([._]|$)|sarcontrol|(^|[._])sar([._]|$)|smsextra|poweroff|onetimeinitializer|emergency|^com\.samsung\.android\.sm(\.provider)?$'
+  'nlp$|(^|[._])supl([._]|$)|sarcontrol|(^|[._])sar([._]|$)|smsextra|poweroff|onetimeinitializer|emergency|^com\.samsung\.android\.sm(\.provider)?$',
+  # HyperOS: безопасность и доверенные службы, модули Google mainline, биометрия платежей, облачные копии (Redmi 12C ушёл в Fastboot, 11.12.2026)
+  'guardprovider|trustservice|xmsfkeeper|^com\.google\.mainline\.|ondevicepersonalization|federatedcompute|^com\.google\.android\.as(\.oss)?$|microdroid|fpsensor|soter|(^|[._])ifaa([._]|$)|cloudbackup|micloudsync|^com\.miui\.backup$'
 )
 function Test-Protected([string]$pkg) {
   # Наш проверенный список (data/ru.tsv) сильнее общих правил: «ok» — точно можно, «protect» — точно нельзя
@@ -1328,7 +1330,12 @@ function Disable-Pkg([string]$pkg, [switch]$Third) {
   if ($listed) { OptLog (L 'm127' $pkg) 'ok'; return $true }
   if ($said) { OptLog (L 'm128' ${pkg}) 'warn'; return $true }
   if ($Third) { OptLog (L 'm129' $pkg (Short-Out $out)) 'warn'; return $false }
-  # Прошивка не дала отключить (бывает на Xiaomi/Samsung) — удаляем только для пользователя 0, с сохранением; откат: install-existing
+  # Прошивка не дала отключить (бывает на Xiaomi/Samsung) — удаляем только для пользователя 0, с сохранением; откат: install-existing.
+  # Только проверенное: реклама (data/ads.tsv) и «ok» из data/ru.tsv. Остальное не трогаем: после «убрать всё подряд»
+  # Redmi 12C (HyperOS 1, Android 14) перестал загружаться и ушёл в Fastboot (11.12.2026).
+  if (-not $script:AdsSet.Contains($pkg) -and -not ($script:RuLevel -and $script:RuLevel[$pkg] -eq 'ok')) {
+    OptLog (L 'm132' $pkg (Short-Out $out) '—') 'warn'; return $false
+  }
   $out2 = ShW "pm uninstall -k --user 0 $pkg"
   $gone = -not (Get-InstalledSet).Contains($pkg)
   if ($out2 -match 'Success' -or $gone) {
