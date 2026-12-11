@@ -83,7 +83,7 @@ elif brand == 'realme':
 else:
     sysp = common_sys + ['com.miui.home', 'com.miui.msa.global', 'com.miui.analytics', 'com.miui.daemon', 'com.xiaomi.mipicks', 'com.miui.securitycenter',
       'com.lbe.security.miui', 'com.xiaomi.joyose', 'com.miui.powerkeeper', 'com.miui.hybrid', 'com.miui.player', 'com.mi.globalbrowser', 'com.miui.yellowpage',
-      'com.xiaomi.xmsf', 'com.miui.android.fashiongallery']
+      'com.xiaomi.xmsf', 'com.miui.android.fashiongallery', 'com.miui.guardprovider', 'com.xiaomi.trustservice', 'com.google.mainline.telemetry']
     props = {'ro.product.model': '23053RN02Y', 'ro.product.brand': 'Redmi', 'ro.product.manufacturer': 'Xiaomi', 'ro.product.device': 'heat',
       'ro.build.version.sdk': '34', 'ro.build.version.release': '14', 'ro.build.version.security_patch': '2025-09-01', 'ro.mi.os.version.name': 'OS1.0',
       'ro.mi.os.version.incremental': 'OS1.0.5.0.UMTEUXM', 'ro.build.characteristics': 'default', 'ro.serialno': SERIAL, 'ro.boot.verifiedbootstate': 'green',
@@ -196,7 +196,7 @@ def shell(cmd):
     if cmd.startswith('logcat'): return '--------- beginning of crash\nE AndroidRuntime: Process: com.sec.android.app.launcher, PID: 1\nE AndroidRuntime: java.lang.OutOfMemoryError: Failed to allocate Bitmap 11816x11816\nE AndroidRuntime: Process: com.sec.android.app.launcher, PID: 2'
     if a[:2] == ['pm', 'disable-user']:
         p = a[-1]
-        if brand == 'xiaomi' and p == 'com.miui.msa.global':
+        if (brand == 'xiaomi' and p == 'com.miui.msa.global') or (os.environ.get('MOCK_REFUSEALL') and p in sysp):   # MOCK_REFUSEALL: HyperOS 1 (Redmi 12C) не даёт отключить ничего системного
             return 'Exception occurred while executing: java.lang.SecurityException: Cannot disable system packages'
         if p not in st['disabled']: st['disabled'].append(p)
         save(); return 'Package %s new state: disabled-user' % p

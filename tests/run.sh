@@ -216,6 +216,21 @@ expect b_opt 'Реклама в прошивке: отключено служб'
 expect b_opt 'Архив:'
 reject b_opt 'остановился'
 reject b_opt 'Exception'
+
+# 6е'. HyperOS 1 (Redmi 12C ушёл в Fastboot): отключить не даёт ничего системного -> убираем для пользователя только рекламу и «ok» из ru.tsv;
+#      отмеченное вручную (пасхалка, Xiaomi Музыка) не трогаем; службы безопасности и модули Google mainline в план не попадают
+MOCK_REFUSEALL=1 run x_ref xiaomi '2\nТ\n19 21\n\nда\n\nнет\n'
+expect x_ref 'убран для пользователя com.miui.msa.global'
+expect x_ref 'не отключился com.android.egg'
+expect x_ref 'не отключился com.miui.player'
+reject x_ref 'убран для пользователя com.miui.player'
+reject x_ref 'Отключить com.miui.guardprovider'
+reject x_ref 'Отключить com.xiaomi.trustservice'
+reject x_ref 'Отключить com.google.mainline.telemetry'
+reject x_ref 'остановился'
+state xiaomi 'com.miui.msa.global'
+nostate xiaomi 'com.miui.player'
+nostate xiaomi 'com.android.egg'
 SD3="$WORK/sdcard3"; CP3="$WORK/copies3"; rm -rf "$SD3" "$CP3"
 python3 - "$SD3" <<'PY'
 import os, sys, shutil
