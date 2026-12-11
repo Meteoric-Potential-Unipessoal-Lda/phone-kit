@@ -37,6 +37,7 @@ final class Pat {
     ci("vpn|proxy|webview|webkit"),
     ci("fido|cmfa|teegris|(^|[._])tui([._]|$)|asksmanager|(^|[._])mdm|enterprise|androidforwork|dmagent|authenticator|(^|[._])odad$|securityhub|greenguard|sskds"),
     ci("nlp$|(^|[._])supl([._]|$)|sarcontrol|(^|[._])sar([._]|$)|smsextra|poweroff|onetimeinitializer|emergency|^com\\.samsung\\.android\\.sm(\\.provider)?$"),
+    ci("guardprovider|trustservice|xmsfkeeper|^com\\.google\\.mainline\\.|ondevicepersonalization|federatedcompute|^com\\.google\\.android\\.as(\\.oss)?$|microdroid|fpsensor|soter|(^|[._])ifaa([._]|$)|cloudbackup|micloudsync|^com\\.miui\\.backup$"),
   };
   // -cmatch: с учётом регистра
   static final Pattern[] WRITE = {

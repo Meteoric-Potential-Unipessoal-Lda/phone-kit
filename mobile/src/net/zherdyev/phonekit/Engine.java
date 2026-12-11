@@ -25,7 +25,7 @@ import java.util.regex.Pattern;
  * с проверкой рабочего стола / Настроек / клавиатуры / SystemUI и откат по журналу. Без android.* — тестируется на обычной Java (tests/mobile).
  */
 public final class Engine {
-  public static final String VERSION = "0.2.1-beta";
+  public static final String VERSION = "0.2.2-beta";
   /** Само приложение: никогда не отключаем и не ограничиваем — иначе оборвём себе связь. */
   public static final String SELF = "net.zherdyev.phonekit";
   public static final int INFO = 0, OK = 1, WARN = 2, BAD = 3;
@@ -733,6 +733,9 @@ public final class Engine {
     if (listed) { say(L.t("m127", pkg), OK); return true; }
     if (said) { say(L.t("m128", pkg), WARN); return true; }
     if (thirdParty) { say(L.t("m129", pkg, brief(out)), WARN); return false; }
+    // Прошивка не дала отключить — убираем для пользователя только проверенное: рекламу (ads.tsv) и «ok» из ru.tsv.
+    // Остальное не трогаем: после «убрать всё подряд» Redmi 12C (HyperOS 1) перестал загружаться (11.12.2026).
+    if (!d.ads.contains(pkg) && !"ok".equals(d.ruLevel.get(pkg))) { say(L.t("m132", pkg, brief(out), "—"), WARN); return false; }
     String out2 = W("pm uninstall -k --user 0 " + pkg);
     boolean gone = !pkgList(S("pm list packages")).contains(pkg);
     if (out2.contains("Success") || gone) {
